@@ -1,0 +1,29 @@
+/* OwnPass design tokens.
+   Defined on :root for pages and on :host so they also reach a shadow root, such as the extension's content script. */
+:root,
+:host {
+    /* Colour */
+    --op-green: #15b588;
+    --op-green-dark: #11826d;
+    --op-green-tint: #e0f4ee;
+    --op-navy: #00263e;
+    --op-white: #ffffff;
+    --op-porcelain: #eef0f3;
+    --op-line: #d8dce4;
+    --op-border-control: #b9bfcc;
+    --op-muted: #586179;
+    --op-amber: #855f10;
+    --op-red: #b3362b;
+
+    /* Type */
+    --op-font-display: 'Red Hat Display', system-ui, sans-serif;
+    --op-font-text: 'Red Hat Text', system-ui, sans-serif;
+    --op-font-mono: 'Source Code Pro', ui-monospace, monospace;
+
+    /* Shape */
+    --op-radius-control: 8px;
+    --op-radius-card: 12px;
+    --op-radius-panel: 14px;
+    --op-shadow-card: 0 2px 10px rgba(0, 38, 62, 0.08);
+    --op-focus-ring: 3px solid var(--op-green-dark);
+}

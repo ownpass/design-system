@@ -1,0 +1,7 @@
+/* Fonts. @font-face does not work inside a shadow root, so import this once in the page (or the extension's document). */
+@font-face { font-family: 'Red Hat Display'; font-weight: 700; font-display: swap; src: url(./fonts/RedHatDisplay-Bold.otf) format('opentype'); }
+@font-face { font-family: 'Red Hat Text'; font-weight: 400; font-display: swap; src: url(./fonts/RedHatText-Regular.otf) format('opentype'); }
+@font-face { font-family: 'Red Hat Text'; font-weight: 500; font-display: swap; src: url(./fonts/RedHatText-Medium.otf) format('opentype'); }
+@font-face { font-family: 'Red Hat Text'; font-weight: 700; font-display: swap; src: url(./fonts/RedHatText-Bold.otf) format('opentype'); }
+@font-face { font-family: 'Source Code Pro'; font-weight: 400; font-display: swap; src: url(./fonts/SourceCodePro-Regular.otf) format('opentype'); }
+@font-face { font-family: 'Source Code Pro'; font-weight: 500; font-display: swap; src: url(./fonts/SourceCodePro-Medium.otf) format('opentype'); }

@@ -1,33 +1,36 @@
 {
-    "name": "ownpass-pattern-library",
-    "version": "1.0.2",
-    "description": "The OwnPass pattern library that describes the look and feel of OwnPass.",
-    "repository": "https://github.com/ownpass/pattern-library",
-    "keywords": [
-        "ownpass",
-        "pattern",
-        "library"
-    ],
-    "author": {
-        "name": "Walter Tamboere",
-        "email": "walter@tamboer.nl",
-        "url": "http://waltertamboer.nl"
-    },
-    "license": "MIT",
-    "devDependencies": {
-        "grunt": "~0.4.5",
-        "grunt-contrib-clean": "^1.0.0",
-        "grunt-contrib-concat": "^1.0.1",
-        "grunt-contrib-copy": "^1.0.0",
-        "grunt-contrib-jshint": "^1.0.0",
-        "grunt-contrib-sass": "^1.0.0",
-        "grunt-contrib-uglify": "^2.0.0",
-        "grunt-contrib-watch": "^1.0.0",
-        "highlight.js": "^9.8.0",
-        "load-grunt-config": "^0.19.2",
-        "swig": "^1.4.2"
-    },
-    "dependencies": {
-        "jquery": "^2.2.1"
-    }
+  "name": "@ownpass/design-system",
+  "version": "0.1.0",
+  "description": "OwnPass design tokens and presentational Lit web components",
+  "license": "MIT",
+  "type": "module",
+  "repository": { "type": "git", "url": "git+https://github.com/ownpass/design-system.git" },
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
+    "./tokens.css": "./src/tokens.css",
+    "./fonts.css": "./src/fonts.css"
+  },
+  "files": ["dist", "src/tokens.css", "src/fonts.css", "src/fonts"],
+  "sideEffects": ["./dist/index.js", "*.css"],
+  "scripts": {
+    "build": "vite build && tsc -p tsconfig.build.json",
+    "prepare": "npm run build",
+    "typecheck": "tsc --noEmit",
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build"
+  },
+  "peerDependencies": {
+    "lit": "^3.3.3"
+  },
+  "devDependencies": {
+    "@storybook/web-components-vite": "^11.0.7",
+    "lit": "^3.3.3",
+    "storybook": "^11.0.7",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
+  }
 }
