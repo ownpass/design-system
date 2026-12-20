@@ -48,7 +48,7 @@ export class OpSecretInput extends OpField {
         const toggle = html`<button type="button" class="link" aria-pressed=${this.shown ? 'true' : 'false'} @click=${this.#toggle}>${this.shown ? 'Hide' : 'Show'}</button>`;
         const common = { invalid: this.error ? 'true' : 'false' };
 
-        return html`${this.label ? this.renderLabel() : nothing}
+        return html`<div class="field">${this.label ? this.renderLabel() : nothing}
             <div class="frame ${this.error ? 'invalid' : ''} ${this.multiline && !this.shown ? 'masked' : ''}">
                 ${this.multiline ? html`
                     <div class="bar"><span class="state">${this.shown ? 'Visible' : 'Hidden'}</span>${toggle}</div>
@@ -59,12 +59,12 @@ export class OpSecretInput extends OpField {
                     <div class="line">
                         <input id="control" class="control mono" .value=${this.value} type=${this.shown ? 'text' : 'password'} name=${this.name || nothing}
                             placeholder=${this.placeholder || nothing} autocomplete=${this.autocomplete} spellcheck="false" ?required=${this.required} ?disabled=${this.disabled}
-                            aria-invalid=${common.invalid} aria-describedby=${this.describedBy} @input=${this.#input} @change=${this.#change}>
+                            aria-invalid=${common.invalid} aria-describedby=${this.describedBy} @input=${this.#input} @change=${this.#change} @keydown=${this.submitOnEnter}>
                         ${toggle}
                         ${this.generate ? html`<button type="button" class="link" @click=${() => emit(this, 'op-generate')}>Generate</button>` : nothing}
                     </div>`}
             </div>
-            ${this.renderNote()}`;
+            ${this.renderNote()}</div>`;
     }
 
     #toggle() {

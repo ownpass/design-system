@@ -13,7 +13,8 @@ import { tokens } from '../tokens.js';
 @customElement('op-range')
 export class OpRange extends OpFormControl {
     static styles = [tokens, css`
-        :host { color: var(--op-navy); display: block; font: 400 15px/1.5 var(--op-font-text); margin-bottom: 16px; }
+        :host { color: var(--op-navy); display: block; font: 400 15px/1.5 var(--op-font-text); }
+        .field { margin-bottom: 16px; }
         .top { align-items: baseline; display: grid; grid-template-columns: 1fr auto; }
         .top span { color: var(--op-muted); }
         strong { font: 700 30px var(--op-font-display); font-variant-numeric: tabular-nums; margin-right: 4px; }
@@ -41,9 +42,9 @@ export class OpRange extends OpFormControl {
         const value = Number(this.value || this.min);
         const fill = ((value - this.min) / (this.max - this.min || 1)) * 100;
 
-        return html`<div class="top"><span id="l">${this.label}</span><div><strong>${value}</strong>${this.unit ? html`<span>${this.unit}</span>` : nothing}</div></div>
+        return html`<div class="field"><div class="top"><span id="l">${this.label}</span><div><strong>${value}</strong>${this.unit ? html`<span>${this.unit}</span>` : nothing}</div></div>
             <input type="range" aria-labelledby="l" min=${this.min} max=${this.max} step=${this.step} .value=${String(value)} ?disabled=${this.disabled}
-                style="--fill: ${fill}%" @input=${this.#input} @change=${this.#change}>`;
+                style="--fill: ${fill}%" @input=${this.#input} @change=${this.#change}></div>`;
     }
 
     #input(e: Event) {

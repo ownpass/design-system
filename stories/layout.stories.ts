@@ -33,9 +33,7 @@ export const SplitView: Story = {
 };
 
 export const AuthLayout: Story = {
-    render: () => html`<op-auth-layout>
-        <h2 slot="aside" style="font: 700 40px/1.2 var(--op-font-display); margin: 0; max-width: 11em">Your passwords, only yours.</h2>
-        <p slot="aside" style="margin: 0; max-width: 34em">OwnPass encrypts everything on your device before it is sent anywhere.</p>
+    render: () => html`<op-auth-layout heading="Your passwords, only yours." text="OwnPass encrypts everything on your device before it is sent anywhere.">
         <op-steps .steps=${['Account', 'Password']} current="0"></op-steps>
         <h1 style="font: 700 30px var(--op-font-display); margin: 0 0 12px">Sign in</h1>
         <op-input label="Email" type="email" required></op-input><op-input label="Master password" type="password" required></op-input>

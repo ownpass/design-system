@@ -43,13 +43,13 @@ export class OpSelect extends OpField {
     }
 
     render() {
-        return html`${this.label ? this.renderLabel() : nothing}
+        return html`<div class="field">${this.label ? this.renderLabel() : nothing}
             <select id="control" class="control" name=${this.name || nothing} ?required=${this.required} ?disabled=${this.disabled}
                 aria-invalid=${this.error ? 'true' : 'false'} aria-describedby=${this.describedBy} @change=${this.#change}>
                 ${this.blank ? html`<option value=""></option>` : nothing}
                 ${this.choices.map((o) => html`<option value=${o.value} ?selected=${o.value === this.value}>${o.label}</option>`)}
             </select>
-            ${this.renderNote()}`;
+            ${this.renderNote()}</div>`;
     }
 
     #change(e: Event) {

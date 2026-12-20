@@ -34,13 +34,13 @@ export class OpInput extends OpField {
     protected get control() { return this.input ?? null; }
 
     render() {
-        return html`${this.label ? this.renderLabel() : nothing}
+        return html`<div class="field">${this.label ? this.renderLabel() : nothing}
             <input id="control" class="control ${this.mono ? 'mono' : ''}" .value=${this.value} type=${this.type} name=${this.name || nothing}
                 placeholder=${this.placeholder || nothing} autocomplete=${(this.autocomplete || nothing) as string} inputmode=${(this.inputmode || nothing) as string}
                 pattern=${this.pattern || nothing} minlength=${this.minlength ?? nothing} maxlength=${this.maxlength ?? nothing}
                 ?required=${this.required} ?disabled=${this.disabled} aria-invalid=${this.error ? 'true' : 'false'}
-                aria-describedby=${this.describedBy} @input=${this.#input} @change=${this.#change}>
-            ${this.renderNote()}`;
+                aria-describedby=${this.describedBy} @input=${this.#input} @change=${this.#change} @keydown=${this.submitOnEnter}>
+            ${this.renderNote()}</div>`;
     }
 
     #input(e: Event) {

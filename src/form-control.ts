@@ -19,7 +19,7 @@ export abstract class OpFormControl extends LitElement {
     @property() value = '';
     @property({ type: Boolean, reflect: true }) required = false;
     @property({ type: Boolean, reflect: true }) disabled = false;
-    /** A message from the app, such as "That password is not right". It makes the field invalid until it is cleared. */
+    /** A message from the app, such as "That password is not right". It is shown under the field and marks it invalid, but does not block a submit. */
     @property() error = '';
 
     /** The native control inside the shadow root, which supplies the validity. */
@@ -35,13 +35,26 @@ export abstract class OpFormControl extends LitElement {
 
     protected firstUpdated(): void { this.#initial = this.value; }
 
-    protected updated(): void {
+    protected updated(): void { this.syncForm(); }
+
+    /** Hands the current value and validity to the form. Also called before a submit, so it never goes out stale. */
+    protected syncForm(): void {
         this.internals.setFormValue(this.formValue());
         const control = this.control ?? undefined;
-        if (this.error) this.internals.setValidity({ customError: true }, this.error, control);
-        else if (control) this.internals.setValidity(control.validity, control.validationMessage, control);
+        if (control) this.internals.setValidity(control.validity, control.validationMessage, control);
         else this.internals.setValidity({});
     }
+
+    /**
+     * A native input submits its form on Enter, but an input inside a shadow root is not part of the outer form,
+     * so the browser does nothing. This does what the browser would have done.
+     */
+    protected submitOnEnter = (e: KeyboardEvent): void => {
+        if (e.key !== 'Enter' || e.isComposing || e.defaultPrevented) return;
+        e.preventDefault();
+        this.syncForm();
+        this.internals.form?.requestSubmit();
+    };
 
     formResetCallback(): void { this.value = this.#initial; }
     formDisabledCallback(disabled: boolean): void { this.disabled = disabled; }
@@ -49,7 +62,9 @@ export abstract class OpFormControl extends LitElement {
 }
 
 export const fieldStyles = css`
-    :host { color: var(--op-navy); display: block; font: 400 15px/1.5 var(--op-font-text); margin-bottom: 16px; }
+    /* Spacing sits on an inner element: a page-wide reset that zeroes margins beats anything set on :host. */
+    :host { color: var(--op-navy); display: block; font: 400 15px/1.5 var(--op-font-text); }
+    .field { margin-bottom: 16px; }
     :host([hidden]) { display: none; }
     label, .label { display: block; font-weight: 500; margin-bottom: 4px; }
     .optional { color: var(--op-muted); font-weight: 400; }

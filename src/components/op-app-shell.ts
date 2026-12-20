@@ -20,7 +20,8 @@ export class OpAppShell extends LitElement {
         main { background: var(--op-white); border-left: 1px solid var(--op-line); min-width: 0; }
         ::slotted([mobile-only]) { display: none !important; }
         @media (max-width: 860px) {
-            :host { grid-template: auto 1fr / 100%; padding-bottom: 60px; }
+            :host { grid-template: auto 1fr / 100%; }
+            main { padding-bottom: 60px; }
             .top { flex-wrap: nowrap; gap: 10px; padding: 12px 16px; position: static; }
             .nav { bottom: 0; flex-direction: row; height: 60px; left: 0; padding: 0 12px; position: fixed; right: 0; top: auto; z-index: 3; }
             main { border-left: 0; }

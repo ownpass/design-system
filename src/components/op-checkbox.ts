@@ -13,7 +13,8 @@ import { tokens } from '../tokens.js';
 @customElement('op-checkbox')
 export class OpCheckbox extends OpFormControl {
     static styles = [tokens, css`
-        :host { display: block; font: 400 15px/1.5 var(--op-font-text); color: var(--op-navy); margin-bottom: 8px; }
+        :host { display: block; font: 400 15px/1.5 var(--op-font-text); color: var(--op-navy); }
+        .field { margin-bottom: 8px; }
         label { align-items: center; cursor: pointer; display: flex; gap: 8px; }
         input { accent-color: var(--op-green-dark); flex: none; height: 17px; margin: 0; width: 17px; }
         input:focus-visible { outline: var(--op-focus-ring); outline-offset: 2px; }
@@ -31,8 +32,8 @@ export class OpCheckbox extends OpFormControl {
     formResetCallback(): void { this.checked = this.hasAttribute('checked'); }
 
     render() {
-        return html`<label><input type="checkbox" .checked=${this.checked} ?required=${this.required} ?disabled=${this.disabled} @change=${this.#change}>
-            <span><slot></slot><small><slot name="hint"></slot></small></span></label>`;
+        return html`<div class="field"><label><input type="checkbox" .checked=${this.checked} ?required=${this.required} ?disabled=${this.disabled} @change=${this.#change}>
+            <span><slot></slot><small><slot name="hint"></slot></small></span></label></div>`;
     }
 
     #change(e: Event) {

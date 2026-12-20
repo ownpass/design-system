@@ -12,7 +12,8 @@ import { tokens } from '../tokens.js';
 @customElement('op-data-row')
 export class OpDataRow extends LitElement {
     static styles = [tokens, css`
-        :host { border-top: 1px solid var(--op-line); color: var(--op-navy); display: block; font: 400 15px/1.5 var(--op-font-text); padding: 14px 0; }
+        :host { border-top: 1px solid var(--op-line); color: var(--op-navy); display: block; font: 400 15px/1.5 var(--op-font-text); }
+        .row { padding: 14px 0; }
         .row { align-items: center; display: flex; flex-wrap: wrap; gap: 12px; }
         .name { color: var(--op-muted); width: 100px; }
         .value { flex: 1; min-width: 160px; overflow-wrap: anywhere; }

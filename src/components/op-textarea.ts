@@ -21,11 +21,11 @@ export class OpTextarea extends OpField {
     protected get control() { return this.area ?? null; }
 
     render() {
-        return html`${this.label ? this.renderLabel() : nothing}
+        return html`<div class="field">${this.label ? this.renderLabel() : nothing}
             <textarea id="control" class="control ${this.mono ? 'mono' : ''}" .value=${this.value} name=${this.name || nothing}
                 placeholder=${this.placeholder || nothing} rows=${this.rows ?? nothing} ?required=${this.required} ?disabled=${this.disabled}
                 aria-invalid=${this.error ? 'true' : 'false'} aria-describedby=${this.describedBy} @input=${this.#input} @change=${this.#change}></textarea>
-            ${this.renderNote()}`;
+            ${this.renderNote()}</div>`;
     }
 
     #input(e: Event) {
