@@ -14,6 +14,10 @@
     --op-muted: #586179;
     --op-amber: #855f10;
     --op-red: #b3362b;
+    --op-red-tint: #fbe4e1;
+    --op-amber-tint: #f7ecd0;
+    --op-notice-bg: #fdf3dc;
+    --op-notice-border: #e8c777;
 
     /* Type */
     --op-font-display: 'Red Hat Display', system-ui, sans-serif;

@@ -14,7 +14,7 @@
     "./fonts.css": "./src/fonts.css"
   },
   "files": ["dist", "src/tokens.css", "src/fonts.css", "src/fonts"],
-  "sideEffects": ["./dist/index.js", "*.css"],
+  "sideEffects": ["./dist/index.js", "./src/**", "*.css"],
   "scripts": {
     "build": "vite build && tsc -p tsconfig.build.json",
     "prepare": "npm run build",

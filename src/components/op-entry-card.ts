@@ -1,11 +1,12 @@
 import { LitElement, css, html, nothing } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
 import { tokens } from '../tokens.js';
+import './op-icon.js';
 
 /**
  * A vault entry in a list: icon, title, a line of detail and an optional type label.
  *
- * @slot icon - The icon, an svg or an img. It sits in a tinted tile.
+ * @slot icon - Overrides `icon` with your own svg or img. It sits in a tinted tile.
  * @fires op-select - When the card is activated by click or keyboard. `detail.id` holds the `entryId`.
  */
 @customElement('op-entry-card')
@@ -34,12 +35,14 @@ export class OpEntryCard extends LitElement {
     @property() heading = '';
     @property() detail = '';
     @property() type = '';
+    /** A name from the icon set, such as `login` or `wifi`. */
+    @property() icon = 'generic';
     @property({ type: Boolean, reflect: true }) selected = false;
 
     render() {
         return html`
             <button type="button" aria-pressed=${this.selected ? 'true' : 'false'} @click=${this.#select}>
-                <span class="icon"><slot name="icon"></slot></span>
+                <span class="icon"><slot name="icon"><op-icon name=${this.icon} size="26"></op-icon></slot></span>
                 <span class="text">
                     <strong>${this.heading}</strong>
                     ${this.detail ? html`<small>${this.detail}</small>` : nothing}
