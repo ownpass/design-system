@@ -32,6 +32,16 @@ export { OpDataRow } from './components/op-data-row.js';
 export { OpDialog } from './components/op-dialog.js';
 export { OpMenu } from './components/op-menu.js';
 export { OpToast } from './components/op-toast.js';
+export { OpCommandPalette, type OpCommand } from './components/op-command-palette.js';
+
+export { OpListRow } from './components/op-list-row.js';
+export { OpSection } from './components/op-section.js';
+export { OpFieldGroup } from './components/op-field-group.js';
+export { OpRadio } from './components/op-radio.js';
+export { OpPassword } from './components/op-password.js';
+export { OpOutcome } from './components/op-outcome.js';
+export { OpStat } from './components/op-stat.js';
+export { OpChoiceTile } from './components/op-choice-tile.js';
 
 export { OpPageHead } from './components/op-page-head.js';
 export { OpAppShell } from './components/op-app-shell.js';

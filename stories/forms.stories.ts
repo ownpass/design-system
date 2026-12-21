@@ -53,3 +53,16 @@ export const InAForm: Story = {
 export const DropZone: Story = {
     render: () => html`<div style="width: 440px"><op-drop-zone accept=".csv,.json">Drop a file here<span slot="hint">or <u>choose one</u>. CSV or JSON.</span></op-drop-zone></div>`,
 };
+
+export const FieldGroupAndRadios: Story = {
+    render: () => html`<form style="max-width: 420px; display: grid; gap: 20px">
+        <op-field-group legend="Share with groups" hint="Everyone in a group you choose can open this item.">
+            <op-checkbox name="group" value="family">Family<span slot="hint">Anna, Ben</span></op-checkbox><op-checkbox name="group" value="work">Work</op-checkbox></op-field-group>
+        <op-field-group legend="Main field"><op-radio name="main" value="user" checked>Username</op-radio><op-radio name="main" value="email">E-mail address</op-radio><op-radio name="main" value="phone">Phone</op-radio></op-field-group></form>`,
+};
+
+export const ChoiceTiles: Story = {
+    render: () => html`<op-field-group legend="Characters" columns>
+        <op-choice-tile checked><span slot="sample">abc</span>Lowercase</op-choice-tile><op-choice-tile checked><span slot="sample">ABC</span>Uppercase</op-choice-tile>
+        <op-choice-tile><span slot="sample">123</span>Digits</op-choice-tile><op-choice-tile><span slot="sample">#$&</span>Symbols</op-choice-tile></op-field-group>`,
+};

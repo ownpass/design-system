@@ -53,3 +53,33 @@ export const EmptyAndProgress: Story = {
         <p><op-steps .steps=${['Account', 'Master password', 'Recovery key']} current="1"></op-steps></p>
         <p><op-avatar name="Walter"></op-avatar></p></div>`,
 };
+
+export const ListRows: Story = {
+    render: () => html`<div role="list" style="max-width: 720px">
+        <op-list-row role="listitem" heading="Pixel 9" detail="OwnPass for Android, added 3 Dec 2026, last seen 20 Dec 2026"><op-badge slot="status">Active</op-badge><op-button slot="actions" variant="danger" size="small">Forget</op-button></op-list-row>
+        <op-list-row role="listitem" heading="Work laptop" detail="Chrome extension, added 19 Dec 2026" attention><span slot="status">Waiting for code</span>
+            <op-button slot="actions" variant="quiet" size="small">Enter code</op-button>
+            <op-input label="Activation code from the e-mail" required></op-input></op-list-row>
+        <op-list-row role="listitem" heading="Bitwarden import" detail="Reads a .json file"><span slot="icon">B</span><span slot="status">.json</span></op-list-row></div>`,
+};
+
+export const Section: Story = {
+    render: () => html`<op-section heading="Shared with" description="These people can open this item.">
+        <op-button slot="action" variant="quiet" size="small">Add</op-button><p style="margin: 0">Only you can open this item.</p></op-section>`,
+};
+
+export const Password: Story = {
+    render: () => html`<p><op-password value="kT9#mQ2vL!x7Rw4$"></op-password></p><p><op-password large value="correct horse 7 battery staple"></op-password></p>
+        <p><op-password value="secret" .shown=${false}></op-password></p>`,
+};
+
+export const Outcome: Story = {
+    render: () => html`<op-outcome heading="42 items imported">Everything is encrypted and in your vault.<op-button slot="action">Show items</op-button><op-button slot="action" variant="quiet">Import another file</op-button></op-outcome>
+        <op-outcome status="partial" heading="40 items imported">Choose the same file again to add what is missing.</op-outcome>`,
+};
+
+export const Stat: Story = {
+    render: () => html`<op-stat look="plate" value="42">items ready to import<br>export.json</op-stat>
+        <div style="display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); margin-top: 14px">
+        <op-stat value="30">Logins<op-icon slot="icon" name="login"></op-icon></op-stat><op-stat value="12">Secure notes<op-icon slot="icon" name="note"></op-icon></op-stat></div>`,
+};

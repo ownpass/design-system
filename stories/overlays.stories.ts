@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/web-components-vite';
 import { html } from 'lit';
 import type { OpDialog } from '../src/components/op-dialog.js';
 import type { OpToast } from '../src/components/op-toast.js';
+import type { OpCommandPalette } from '../src/components/op-command-palette.js';
 
 const meta: Meta = { title: 'Overlays/Components', parameters: { layout: 'padded' } };
 export default meta;
@@ -23,4 +24,15 @@ export const Menu: Story = {
 
 export const Toast: Story = {
     render: () => html`<op-button @click=${(e: Event) => { ((e.target as HTMLElement).nextElementSibling as OpToast).show('Password copied'); }}>Copy password</op-button><op-toast></op-toast>`,
+};
+
+const COMMANDS = [
+    { label: 'Add login', hint: 'New' }, { label: 'Add secure note', hint: 'New' }, { label: 'GitHub', hint: 'Login' },
+    { label: 'Go to generator', hint: 'Page' }, { label: 'Lock', hint: 'Action' },
+];
+
+export const CommandPalette: Story = {
+    render: () => html`<op-button @click=${(e: Event) => { ((e.target as HTMLElement).nextElementSibling as OpCommandPalette).show(); }}>Open the palette</op-button>
+        <op-command-palette .commands=${COMMANDS} keys="Enter runs the command. Escape closes."
+            @op-query=${(e: CustomEvent<{ value: string }>) => { (e.target as OpCommandPalette).commands = COMMANDS.filter((c) => c.label.toLowerCase().includes(e.detail.value.toLowerCase())); }}></op-command-palette>`,
 };
