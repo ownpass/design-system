@@ -66,6 +66,8 @@ export const fieldStyles = css`
     :host { color: var(--op-navy); display: block; font: 400 15px/1.5 var(--op-font-text); }
     .field { margin-bottom: 16px; }
     :host([hidden]) { display: none; }
+    :host([hide-label]) .field { margin-bottom: 0; }
+    :host([hide-label]) label { clip-path: inset(50%); height: 1px; margin: 0; overflow: hidden; position: absolute; white-space: nowrap; width: 1px; }
     label, .label { display: block; font-weight: 500; margin-bottom: 4px; }
     .optional { color: var(--op-muted); font-weight: 400; }
     .control {
@@ -87,6 +89,8 @@ export abstract class OpField extends OpFormControl {
 
     @property() label = '';
     @property() hint = '';
+    /** Keeps the label for screen readers but does not show it, for a field inside a row that already says what it is for. */
+    @property({ type: Boolean, reflect: true, attribute: 'hide-label' }) hideLabel = false;
     /** Marks the label as optional instead of marking the required ones. */
     @property({ type: Boolean }) optional = false;
 
