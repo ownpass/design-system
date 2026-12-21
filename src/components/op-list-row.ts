@@ -15,7 +15,7 @@ import { tokens } from '../tokens.js';
 @customElement('op-list-row')
 export class OpListRow extends LitElement {
     static styles = [tokens, css`
-        :host { border-top: 1px solid var(--op-line); color: var(--op-navy); display: block; font: 400 15px/1.5 var(--op-font-text); }
+        :host { border-top: 1px solid var(--op-line); color: var(--op-navy); container-type: inline-size; display: block; font: 400 15px/1.5 var(--op-font-text); }
         :host(:last-child) { border-bottom: 1px solid var(--op-line); }
         .row { align-items: center; display: flex; flex-wrap: wrap; gap: 8px 20px; padding: 16px 0; }
         .icon { align-items: center; background: var(--op-green-tint); border-radius: 10px; color: var(--op-green-dark); display: none; flex: none; font-size: 24px; height: 44px; justify-content: center; width: 44px; }
@@ -28,7 +28,7 @@ export class OpListRow extends LitElement {
         .actions { align-items: center; display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
         .more { padding-bottom: 16px; }
         .more[hidden] { display: none; }
-        @media (max-width: 600px) {
+        @container (max-width: 280px) {
             .what { flex-basis: 100%; }
             .actions { justify-content: flex-start; }
         }

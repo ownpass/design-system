@@ -22,7 +22,7 @@ export class OpAuthLayout extends LitElement {
         .form { width: min(360px, calc(100vw - 48px)); }
         :host([compact]) { display: block; min-height: 0; }
         :host([compact]) aside { display: none; }
-        :host([compact]) main { padding: 24px 20px; }
+        :host([compact]) main { display: block; padding: 24px 20px; }
         :host([compact]) .form { width: auto; }
         @media (max-width: 860px) {
             :host { grid-template-columns: 100%; grid-template-rows: auto 1fr; }
