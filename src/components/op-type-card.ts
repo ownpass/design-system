@@ -14,10 +14,10 @@ import './op-icon.js';
 export class OpTypeCard extends LitElement {
     static shadowRootOptions = { ...LitElement.shadowRootOptions, delegatesFocus: true };
     static styles = [tokens, css`
-        :host { display: block; }
+        :host { display: flex; }
         .card {
             align-items: flex-start; background: var(--op-white); border: 1px solid var(--op-line); border-radius: var(--op-radius-card); box-sizing: border-box; color: var(--op-navy);
-            cursor: pointer; display: flex; font: 400 15px/1.5 var(--op-font-text); gap: 14px; height: 100%; padding: 14px 16px; text-align: left; text-decoration: none; width: 100%;
+            cursor: pointer; display: flex; font: 400 15px/1.5 var(--op-font-text); flex: 1; gap: 14px; padding: 14px 16px; text-align: left; text-decoration: none; width: 100%;
         }
         .card:hover { border-color: var(--op-green-dark); box-shadow: var(--op-shadow-card); }
         .card:focus-visible { outline: var(--op-focus-ring); outline-offset: 2px; }
