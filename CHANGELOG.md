@@ -6,6 +6,16 @@ All notable changes to the OwnPass design system are listed here. The format is 
 
 ## [Unreleased]
 
+## [0.2.4] - 2026-12-23
+
+### Changed
+
+- The three-dot button of a menu is smaller and has no border.
+
+### Fixed
+
+- Menu items keep their padding on pages with a global padding reset.
+
 ## [0.2.3] - 2026-12-22
 
 ### Fixed
@@ -46,7 +56,8 @@ All notable changes to the OwnPass design system are listed here. The format is 
 
 - Form, display, overlay and layout components.
 
-[Unreleased]: https://github.com/ownpass/design-system/compare/v0.2.3...HEAD
+[Unreleased]: https://github.com/ownpass/design-system/compare/v0.2.4...HEAD
+[0.2.4]: https://github.com/ownpass/design-system/compare/v0.2.3...v0.2.4
 [0.2.3]: https://github.com/ownpass/design-system/compare/v0.2.2...v0.2.3
 [0.2.2]: https://github.com/ownpass/design-system/compare/v0.2.1...v0.2.2
 [0.2.1]: https://github.com/ownpass/design-system/compare/v0.2.0...v0.2.1

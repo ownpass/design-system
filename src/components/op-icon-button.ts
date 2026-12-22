@@ -17,6 +17,7 @@ export class OpIconButton extends LitElement {
         button:focus-visible { outline: var(--op-focus-ring); outline-offset: 1px; }
         button:disabled { cursor: default; opacity: 0.4; }
         :host([outlined]) button { border-color: var(--op-border-control); border-radius: var(--op-radius-control); color: var(--op-navy); height: 40px; width: 40px; }
+        :host([small]) button { font-size: 16px; height: 32px; width: 32px; }
         :host([danger]) button { color: var(--op-red); }
     `];
 
@@ -25,6 +26,7 @@ export class OpIconButton extends LitElement {
     @property({ type: Boolean, reflect: true }) disabled = false;
     @property({ type: Boolean, reflect: true }) outlined = false;
     @property({ type: Boolean, reflect: true }) danger = false;
+    @property({ type: Boolean, reflect: true }) small = false;
     @property({ type: Boolean }) pressed?: boolean;
 
     render() {

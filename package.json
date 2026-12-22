@@ -1,6 +1,6 @@
 {
   "name": "@ownpass/design-system",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "description": "OwnPass design tokens and presentational Lit web components",
   "license": "MIT",
   "type": "module",

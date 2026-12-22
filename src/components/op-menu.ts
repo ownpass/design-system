@@ -19,12 +19,13 @@ export class OpMenu extends LitElement {
             gap: 2px; min-width: 160px; padding: 6px; position: absolute; right: 0; top: calc(100% + 6px); z-index: 10;
         }
         .list[hidden] { display: none; }
+        /* Padding and margin are !important: a page reset such as "* { padding: 0 }" would otherwise beat ::slotted. */
         ::slotted(button), ::slotted(a) {
             background: none; border: 0; border-radius: 6px; box-sizing: border-box; color: var(--op-navy); cursor: pointer; display: block; font: 500 15px var(--op-font-text);
-            padding: 10px 12px; text-align: left; text-decoration: none; width: 100%;
+            padding: 10px 12px !important; text-align: left; text-decoration: none; width: 100%;
         }
         ::slotted(button:hover), ::slotted(a:hover) { background: var(--op-porcelain); }
-        ::slotted([danger]) { border-radius: 0 0 6px 6px; border-top: 1px solid var(--op-line); color: var(--op-red); margin-top: 4px; padding-top: 12px; }
+        ::slotted([danger]) { border-radius: 0 0 6px 6px; border-top: 1px solid var(--op-line); color: var(--op-red); margin-top: 4px !important; padding-top: 12px !important; }
     `];
 
     @property() label = 'More actions';
@@ -41,7 +42,7 @@ export class OpMenu extends LitElement {
     }
 
     render() {
-        return html`<div class="anchor"><op-icon-button outlined icon="dots" label=${this.label} .pressed=${this.opened} @click=${() => { this.opened = !this.opened; }}></op-icon-button>
+        return html`<div class="anchor"><op-icon-button small icon="dots" label=${this.label} .pressed=${this.opened} @click=${() => { this.opened = !this.opened; }}></op-icon-button>
             <div class="list" role="menu" ?hidden=${!this.opened} @click=${() => { this.opened = false; }} @keydown=${this.#key}><slot></slot></div></div>`;
     }
 
