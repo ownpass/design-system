@@ -6,6 +6,8 @@ All notable changes to the OwnPass design system are listed here. The format is 
 
 ## [Unreleased]
 
+## [0.2.5] - 2026-12-23
+
 ### Changed
 
 - Icon buttons, including the three-dot button of a menu, are square with rounded corners instead of round.
@@ -60,7 +62,8 @@ All notable changes to the OwnPass design system are listed here. The format is 
 
 - Form, display, overlay and layout components.
 
-[Unreleased]: https://github.com/ownpass/design-system/compare/v0.2.4...HEAD
+[Unreleased]: https://github.com/ownpass/design-system/compare/v0.2.5...HEAD
+[0.2.5]: https://github.com/ownpass/design-system/compare/v0.2.4...v0.2.5
 [0.2.4]: https://github.com/ownpass/design-system/compare/v0.2.3...v0.2.4
 [0.2.3]: https://github.com/ownpass/design-system/compare/v0.2.2...v0.2.3
 [0.2.2]: https://github.com/ownpass/design-system/compare/v0.2.1...v0.2.2
